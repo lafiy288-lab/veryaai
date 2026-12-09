@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — VEYRA AI</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="VEYRA AI admin dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>:root { --font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; }</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f8cff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="VEYRA AI home">
+        <span class="logo-mark">V</span>VEYRA <span class="ai">AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools" class="dd">AI Tools</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#faq" class="dd">Resources</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="auth.html#login" class="login btn-outline-pill" data-auth="guest">Log In</a>
+        <a href="auth.html#signup" class="btn btn-primary" data-auth="guest">Sign Up Free</a>
+        <a href="account.html" class="login btn-outline-pill" data-auth="user" hidden>My Account</a>
+        <a href="app.html" class="btn btn-primary" data-auth="user" hidden>Open Studio</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu container">
+      <a href="index.html#tools">AI Tools</a><a href="index.html#pricing">Pricing</a><a href="index.html#gallery">Gallery</a>
+      <a href="index.html#faq">Resources</a><a href="auth.html#login" data-auth="guest">Log In</a><a href="app.html" data-auth="user" hidden>Studio</a><a href="account.html" data-auth="user" hidden>My Account</a>
+    </div>
+  </header>
+
+  <main class="container studio-page">
+    <div id="setup"></div>
+    <div class="studio-top"><h1>Admin dashboard</h1><a href="account.html" class="btn-sm-pill">← My account</a></div>
+    <div id="m"></div>
+    <div id="denied" class="empty" hidden><b>Admins only</b>Your account does not have admin access.</div>
+
+    <div id="dash" hidden>
+      <div class="kpis" id="kpis"></div>
+      <div class="admin-tabs" role="tablist">
+        <button type="button" data-tab="users" class="on">Users</button>
+        <button type="button" data-tab="generations">Generations</button>
+        <button type="button" data-tab="messages">Messages</button>
+      </div>
+
+      <section class="panel" id="t-users">
+        <div class="acct-row" style="margin-bottom:12px">
+          <h2 style="margin:0">Users</h2>
+          <form id="f-search" style="display:flex;gap:8px"><input class="input" id="q" type="search" placeholder="Search email" style="padding:8px 12px" /><button class="btn-sm-pill" type="submit">Search</button></form>
+        </div>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>Email</th><th>Name</th><th>Plan</th><th>Joined</th><th class="num">Credits</th></tr></thead><tbody id="users"></tbody></table></div>
+      </section>
+
+      <section class="panel" id="t-generations" hidden>
+        <div class="acct-row" style="margin-bottom:12px">
+          <h2 style="margin:0">Latest generations</h2>
+          <select class="select" id="g-status" style="width:auto;padding:8px 36px 8px 12px"><option value="">All</option><option value="done">Done</option><option value="running">Running</option><option value="failed">Failed</option></select>
+        </div>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>When</th><th>User</th><th>Type</th><th>Prompt</th><th>Status</th><th class="num">Cost</th></tr></thead><tbody id="gens"></tbody></table></div>
+      </section>
+
+      <section class="panel" id="t-messages" hidden>
+        <h2>Contact messages</h2>
+        <div id="msgs"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/main.js"></script>
+  <script>
+  {
+    const V = window.Veyra;
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const day = (t) => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    function note(text, ok) { $("m").innerHTML = text ? '<div class="msg ' + (ok ? "ok" : "err") + '">' + esc(text) + "</div>" : ""; }
+
+    document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-tab]").forEach((x) => x.classList.toggle("on", x === b));
+      ["users", "generations", "messages"].forEach((t) => ($("t-" + t).hidden = t !== b.dataset.tab));
+      ({ users: loadUsers, generations: loadGens, messages: loadMsgs })[b.dataset.tab]();
+    }));
+
+    async function loadStats() {
+      const s = await V.call("admin", { action: "stats" });
+      const plans = Object.entries(s.byPlan || {}).map(([k, v]) => k + " " + v).join(" · ");
+      const k = [["Users", s.users], ["Paying", s.paying], ["Generations (24h)", s.gens24 + (s.failed24 ? " · " + s.failed24 + " failed" : "")], ["Unread messages", s.messages],
+                 ["Images made", s.images], ["Videos made", s.videos], ["All generations", s.gens], ["Plans", plans || "—"]];
+      $("kpis").innerHTML = k.map(([l, v]) => '<div class="stat"><small>' + esc(l) + '</small><b style="font-size:' + (String(v).length > 10 ? "15px" : "22px") + '">' + esc(typeof v === "number" ? v.toLocaleString() : v) + "</b></div>").join("");
+    }
+
+    async function loadUsers() {
+      const r = await V.call("admin", { action: "users", q: $("q").value.trim() });
+      $("users").innerHTML = r.users.length ? r.users.map((u) =>
+        "<tr><td>" + esc(u.email) + (u.is_admin ? ' <span class="st">admin</span>' : "") + "</td><td>" + esc(u.full_name) + "</td><td>" + esc(u.plan) + "</td><td>" + esc(day(u.created_at)) +
+        '</td><td class="num"><form class="credit-edit" data-id="' + esc(u.id) + '"><input class="input" type="number" min="0" step="1" value="' + u.credits + '" aria-label="Credits" /><button type="submit">Save</button></form></td></tr>').join("")
+        : '<tr><td colspan="5">No users found.</td></tr>';
+    }
+    $("f-search").addEventListener("submit", (e) => { e.preventDefault(); loadUsers().catch((err) => note(err.message)); });
+    $("users").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, credits = parseInt(f.querySelector("input").value, 10);
+      if (!confirmChange(credits)) return;
+      try { await V.call("admin", { action: "set_credits", user_id: f.dataset.id, credits }); note("Credits updated.", true); loadStats(); }
+      catch (err) { note(err.message); }
+    });
+    function confirmChange(n) { return Number.isInteger(n) && n >= 0; }
+
+    async function loadGens() {
+      const r = await V.call("admin", { action: "generations", status: $("g-status").value });
+      $("gens").innerHTML = r.generations.length ? r.generations.map((g) =>
+        "<tr><td>" + esc(day(g.created_at)) + "</td><td>" + esc(g.email) + "</td><td>" + esc(g.kind) + '</td><td class="prompt">' + esc(g.prompt) + (g.error ? '<br><small style="color:#fca5a5">' + esc(g.error) + "</small>" : "") +
+        '</td><td><span class="st ' + esc(g.status) + '">' + esc(g.status) + '</span></td><td class="num">' + g.cost + "</td></tr>").join("")
+        : '<tr><td colspan="6">No generations yet.</td></tr>';
+    }
+    $("g-status").addEventListener("change", () => loadGens().catch((err) => note(err.message)));
+
+    async function loadMsgs() {
+      const r = await V.call("admin", { action: "messages" });
+      $("msgs").innerHTML = r.messages.length ? r.messages.map((m) =>
+        '<article class="msg-card" style="opacity:' + (m.handled ? ".55" : "1") + '"><header><span><b style="color:#fff">' + esc(m.subject) + "</b> — " + esc(m.name) + ' · <a class="muted-link" href="mailto:' + esc(m.email) + '">' + esc(m.email) + "</a></span><span>" + esc(day(m.created_at)) +
+        ' · <label><input type="checkbox" data-mid="' + esc(m.id) + '"' + (m.handled ? " checked" : "") + " /> handled</label></span></header><p>" + esc(m.message) + "</p></article>").join("")
+        : '<p class="sub">No messages yet.</p>';
+    }
+    $("msgs").addEventListener("change", async (e) => {
+      if (!e.target.dataset.mid) return;
+      try { await V.call("admin", { action: "message_done", id: e.target.dataset.mid, handled: e.target.checked }); loadMsgs(); loadStats(); }
+      catch (err) { note(err.message); }
+    });
+
+    (async () => {
+      if (!V.ready) { V.setupNotice($("setup")); return; }
+      await V.requireAuth();
+      try {
+        await loadStats();
+        $("dash").hidden = false;
+        await loadUsers();
+      } catch (err) {
+        if (err.status === 403) $("denied").hidden = false; else note(err.message);
+      }
+    })();
+  }
+  </script>
+</body>
+</html>

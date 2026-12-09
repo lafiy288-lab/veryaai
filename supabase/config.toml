@@ -1,0 +1,19 @@
+# Supabase CLI settings for the VEYRA AI edge functions.
+# The functions check the user's login themselves (auth.getUser), so the
+# gateway JWT check is turned off. This keeps them working with Supabase's
+# newer JWT signing keys. stripe-webhook is called by Stripe (no user token)
+# and is protected by the Stripe signature instead.
+[functions.generate]
+verify_jwt = false
+
+[functions.generation-status]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.contact]
+verify_jwt = false
+
+[functions.admin]
+verify_jwt = false

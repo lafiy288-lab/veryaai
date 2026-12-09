@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — VEYRA AI</title>
+  <meta name="description" content="Contact VEYRAAI support about your account, billing, refunds or the AI Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>:root { --font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; }</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f8cff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="VEYRA AI home">
+        <span class="logo-mark">V</span>VEYRA <span class="ai">AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools" class="dd">AI Tools</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#faq" class="dd">Resources</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="auth.html#login" class="login btn-outline-pill" data-auth="guest">Log In</a>
+        <a href="auth.html#signup" class="btn btn-primary" data-auth="guest">Sign Up Free</a>
+        <a href="account.html" class="login btn-outline-pill" data-auth="user" hidden>My Account</a>
+        <a href="app.html" class="btn btn-primary" data-auth="user" hidden>Open Studio</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu container">
+      <a href="index.html#tools">AI Tools</a><a href="index.html#pricing">Pricing</a><a href="index.html#gallery">Gallery</a>
+      <a href="index.html#faq">Resources</a><a href="auth.html#login" data-auth="guest">Log In</a><a href="app.html" data-auth="user" hidden>Studio</a><a href="account.html" data-auth="user" hidden>My Account</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Support</span>
+        <h1>Contact us</h1>
+        <p class="meta">Questions about your account, billing, refunds or the Studio? We reply within 2 business days.</p>
+      </div>
+    </section>
+
+    <div class="container legal-wrap">
+      <aside class="toc" aria-label="Contact details">
+        <h4>Reach us directly</h4>
+        <ol>
+          <li><a href="mailto:contact@veyraai.cc">contact@veyraai.cc</a></li>
+          <li><a href="tel:+13642081129">+1 (364) 208-1129</a></li>
+          <li style="color:var(--muted);line-height:1.6;margin-top:6px">VEYRAAI<br />271 W. Short St, Ste 410 #3105<br />Lexington, KY 40507<br />United States</li>
+        </ol>
+        <h4 style="margin-top:22px">Helpful pages</h4>
+        <ol>
+          <li><a href="refund.html">Refund Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ol>
+      </aside>
+
+      <article class="legal" style="max-width:640px">
+        <form id="f-contact" class="panel" novalidate>
+          <div id="m"></div>
+          <div class="field"><label for="c-name">Your name</label><input class="input" id="c-name" autocomplete="name" maxlength="100" required /></div>
+          <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" type="email" autocomplete="email" maxlength="200" required /></div>
+          <div class="field">
+            <label for="c-subject">Topic</label>
+            <select class="select" id="c-subject">
+              <option>General question</option>
+              <option>Billing or subscription</option>
+              <option>Refund request</option>
+              <option>Technical problem</option>
+              <option>Account or login</option>
+              <option>Business or partnership</option>
+            </select>
+          </div>
+          <div class="field"><label for="c-message">Message</label><textarea class="textarea" id="c-message" maxlength="5000" required placeholder="How can we help?"></textarea></div>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input id="c-website" tabindex="-1" autocomplete="off" /></label></div>
+          <button class="btn btn-primary btn-block" type="submit">Send message</button>
+          <p class="price-legal" style="text-align:left;margin-top:12px">For a refund, include the date and amount of the charge. We use your details only to answer you (see our <a href="privacy.html">Privacy Policy</a>).</p>
+        </form>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><span class="logo-mark">V</span>VEYRA <span class="ai">AI</span></a>
+          <p>Create beyond imagination. AI images, cinematic video, endless possibilities.</p>
+          <ul class="footer-contact">
+            <li><a href="mailto:contact@veyraai.cc">contact@veyraai.cc</a></li>
+            <li><a href="tel:+13642081129">+1 (364) 208-1129</a></li>
+          </ul>
+          <p class="footer-legal">VEYRAAI<br />271 W. Short St, Ste 410 #3105<br />Lexington, KY 40507, United States</p>
+        </div>
+        <div class="footer-col">
+          <h4>Create</h4>
+          <ul><li><a href="index.html#tools">AI Image Generator</a></li><li><a href="index.html#tools">AI Video Generator</a></li><li><a href="index.html#gallery">Explore Creations</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul><li><a href="#">Our Story</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="contact.html">Help Center</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> VEYRAAI. All rights reserved.</span>
+        <span>CREATE BEYOND IMAGINATION ✦</span>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/main.js"></script>
+  <script>
+  {
+    const V = window.Veyra;
+    const $ = (id) => document.getElementById(id);
+    function msg(text, ok) {
+      $("m").innerHTML = text ? '<div class="msg ' + (ok ? "ok" : "err") + '"></div>' : "";
+      if (text) $("m").firstChild.textContent = text;
+    }
+    // Prefill for logged-in users.
+    if (V && V.ready) V.session().then((s) => { if (s) { $("c-email").value = s.user.email; $("c-name").value = (s.user.user_metadata || {}).full_name || ""; } });
+    // Preselect topic from link, e.g. contact.html?topic=Refund%20request
+    const topic = new URLSearchParams(location.search).get("topic");
+    if (topic) [...$("c-subject").options].forEach((o) => { if (o.text === topic) o.selected = true; });
+
+    $("f-contact").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = { name: $("c-name").value.trim(), email: $("c-email").value.trim(), subject: $("c-subject").value, message: $("c-message").value.trim(), website: $("c-website").value };
+      if (!body.name) return msg("Please enter your name.");
+      if (!/^\S+@\S+\.\S+$/.test(body.email)) return msg("Please enter a valid email address.");
+      if (body.message.length < 10) return msg("Please write a longer message.");
+      if (!V || !V.ready) return msg("Please email us at contact@veyraai.cc.");
+      const btn = e.target.querySelector("button"); btn.disabled = true;
+      try {
+        await V.call("contact", body);
+        e.target.reset();
+        msg("Thank you! Your message was sent. We will reply to " + body.email + " within 2 business days.", true);
+      } catch (err) { msg(err.message + " You can also email contact@veyraai.cc."); }
+      finally { btn.disabled = false; }
+    });
+  }
+  </script>
+</body>
+</html>

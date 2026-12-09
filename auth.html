@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in or Sign up — VEYRA AI</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>:root { --font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; }</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 2h10l10 18L30 2h10L22 31h-4z' fill='url(%23g)'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="VEYRA AI home">
+        <span class="logo-mark">V</span>VEYRA <span class="ai">AI</span>
+      </a>
+      <div class="nav-cta"><a href="index.html" class="login btn-outline-pill">← Back to home</a></div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-side" aria-hidden="true"><p class="quote">Your next idea is one prompt away.</p></div>
+
+    <div class="auth-main">
+      <div class="auth-card">
+        <div id="setup"></div>
+
+        <!-- LOGIN / SIGNUP -->
+        <section id="v-auth">
+          <h1 id="title">Welcome back</h1>
+          <p class="sub" id="subtitle">Log in to create images and videos.</p>
+          <div class="tabs" role="tablist">
+            <button type="button" data-mode="login" role="tab">Log in</button>
+            <button type="button" data-mode="signup" role="tab">Sign up</button>
+          </div>
+
+          <button type="button" class="btn btn-google" id="google" hidden>
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            Continue with Google
+          </button>
+          <div class="or" id="or" hidden>or</div>
+
+          <form id="f-auth" novalidate>
+            <div id="m-auth"></div>
+            <div class="field" id="name-field">
+              <label for="name">Full name</label>
+              <input class="input" id="name" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input class="input" id="password" type="password" minlength="8" autocomplete="current-password" required />
+            </div>
+            <div class="row-between" id="forgot-row"><span></span><a href="#reset" class="muted-link">Forgot password?</a></div>
+            <label class="check" id="terms-row">
+              <input type="checkbox" id="agree" />
+              <span>I am 18 or older and agree to the <a href="terms.html" target="_blank">Terms of Service</a>, <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="refund.html" target="_blank">Refund Policy</a>.</span>
+            </label>
+            <button class="btn btn-primary btn-block" id="submit" type="submit">Log in</button>
+          </form>
+        </section>
+
+        <!-- FORGOT PASSWORD -->
+        <section id="v-reset" hidden>
+          <h1>Reset password</h1>
+          <p class="sub">We'll email you a link to choose a new password.</p>
+          <form id="f-reset" novalidate>
+            <div id="m-reset"></div>
+            <div class="field"><label for="r-email">Email</label><input class="input" id="r-email" type="email" autocomplete="email" required /></div>
+            <button class="btn btn-primary btn-block" type="submit">Send reset link</button>
+          </form>
+          <p class="sub" style="margin-top:16px"><a href="#login" class="muted-link">← Back to log in</a></p>
+        </section>
+
+        <!-- NEW PASSWORD (after clicking the email link) -->
+        <section id="v-update" hidden>
+          <h1>Choose a new password</h1>
+          <p class="sub">At least 8 characters.</p>
+          <form id="f-update" novalidate>
+            <div id="m-update"></div>
+            <div class="field"><label for="u-pass">New password</label><input class="input" id="u-pass" type="password" minlength="8" autocomplete="new-password" required /></div>
+            <button class="btn btn-primary btn-block" type="submit">Save password</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script>
+  {
+    const V = window.Veyra, sb = V.sb;
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const next = (params.get("next") || "app.html").replace(/^\/+|^https?:.*/i, "") || "app.html";
+    V.setupNotice($("setup"));
+    if (V.cfg.GOOGLE_LOGIN) { $("google").hidden = false; $("or").hidden = false; }
+
+    function msg(box, text, ok) {
+      $(box).innerHTML = text ? '<div class="msg ' + (ok ? "ok" : "err") + '"></div>' : "";
+      if (text) $(box).firstChild.textContent = text;
+    }
+    function busy(form, on) { form.querySelectorAll("button").forEach((b) => (b.disabled = on)); }
+
+    let mode = "login";
+    function show() {
+      const h = location.hash.replace("#", "") || "login";
+      $("v-auth").hidden = !(h === "login" || h === "signup");
+      $("v-reset").hidden = h !== "reset";
+      $("v-update").hidden = h !== "update";
+      if (h === "login" || h === "signup") {
+        mode = h;
+        const su = mode === "signup";
+        document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
+        $("title").textContent = su ? "Create your account" : "Welcome back";
+        $("subtitle").textContent = su ? "Sign up free and get 20 credits to start creating." : "Log in to create images and videos.";
+        $("name-field").hidden = !su; $("terms-row").hidden = !su; $("forgot-row").hidden = su;
+        $("password").autocomplete = su ? "new-password" : "current-password";
+        $("submit").textContent = su ? "Create account" : "Log in";
+        msg("m-auth", "");
+      }
+    }
+    document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { location.hash = b.dataset.mode; }));
+    window.addEventListener("hashchange", show);
+    show();
+
+    // Already logged in? Go straight on.
+    V.session().then((s) => { if (s && /^#?(login|signup)?$/.test(location.hash)) location.replace(next); });
+
+    // Back from the password-reset email.
+    if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") location.hash = "update"; });
+
+    $("f-auth").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return msg("m-auth", "Accounts are not set up yet.");
+      const email = $("email").value.trim(), password = $("password").value;
+      if (!/^\S+@\S+\.\S+$/.test(email)) return msg("m-auth", "Enter a valid email address.");
+      if (password.length < 8) return msg("m-auth", "Password must be at least 8 characters.");
+      busy(e.target, true);
+      try {
+        if (mode === "signup") {
+          if (!$("agree").checked) throw new Error("Please accept the Terms, Privacy Policy and Refund Policy.");
+          const { data, error } = await sb.auth.signUp({
+            email, password,
+            options: { data: { full_name: $("name").value.trim() }, emailRedirectTo: new URL(next, location.href).href },
+          });
+          if (error) throw error;
+          if (data.session) return location.replace(next);
+          msg("m-auth", "Check your inbox: we sent a link to " + email + " to confirm your account.", true);
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw new Error(error.message === "Invalid login credentials" ? "Wrong email or password." : error.message);
+          location.replace(next);
+        }
+      } catch (err) { msg("m-auth", err.message); }
+      finally { busy(e.target, false); }
+    });
+
+    $("google").addEventListener("click", async () => {
+      if (!sb) return;
+      await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: new URL(next, location.href).href } });
+    });
+
+    $("f-reset").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return msg("m-reset", "Accounts are not set up yet.");
+      const email = $("r-email").value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) return msg("m-reset", "Enter a valid email address.");
+      busy(e.target, true);
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL("auth.html#update", location.href).href });
+      busy(e.target, false);
+      msg("m-reset", error ? error.message : "If an account exists for " + email + ", a reset link is on its way.", !error);
+    });
+
+    $("f-update").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = $("u-pass").value;
+      if (pass.length < 8) return msg("m-update", "Password must be at least 8 characters.");
+      busy(e.target, true);
+      const { error } = await sb.auth.updateUser({ password: pass });
+      busy(e.target, false);
+      if (error) return msg("m-update", error.message);
+      msg("m-update", "Password saved. Taking you to the studio…", true);
+      setTimeout(() => location.replace("app.html"), 1200);
+    });
+  }
+  </script>
+</body>
+</html>

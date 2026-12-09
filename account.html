@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Account — VEYRA AI</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>:root { --font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; }</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 2h10l10 18L30 2h10L22 31h-4z' fill='url(%23g)'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="VEYRA AI home">
+        <span class="logo-mark">V</span>VEYRA <span class="ai">AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="app.html">Studio</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="account.html" class="active">Account</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="app.html" class="btn btn-primary">Open Studio</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu container"><a href="app.html">Studio</a><a href="index.html#pricing">Pricing</a><a href="#" data-signout>Log out</a></div>
+  </header>
+
+  <main class="container">
+    <div class="acct">
+      <div id="setup"></div>
+      <h1>My account</h1>
+      <div id="m"></div>
+
+      <div class="stats">
+        <div class="stat"><small>Credits</small><b id="credits">—</b></div>
+        <div class="stat"><small>Plan</small><b id="plan">—</b></div>
+        <div class="stat"><small>Member since</small><b id="since" style="font-size:18px">—</b></div>
+      </div>
+
+      <div class="panel">
+        <h2>Profile</h2>
+        <form id="f-name" class="settings-row" novalidate>
+          <div class="field"><label for="s-name">Full name</label><input class="input" id="s-name" autocomplete="name" maxlength="80" /></div>
+          <button class="btn btn-primary btn-sm" type="submit">Save name</button>
+        </form>
+        <form id="f-email" class="settings-row" novalidate>
+          <div class="field"><label for="s-email">Email</label><input class="input" id="s-email" type="email" autocomplete="email" /></div>
+          <button class="btn-sm-pill" type="submit">Change email</button>
+        </form>
+        <form id="f-pass" class="settings-row" novalidate>
+          <div class="field"><label for="s-pass">New password</label><input class="input" id="s-pass" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" /></div>
+          <button class="btn-sm-pill" type="submit">Change password</button>
+        </form>
+      </div>
+
+      <div class="panel" id="admin-link" hidden>
+        <div class="acct-row">
+          <div><h2 style="margin-bottom:4px">Admin</h2><p>Users, credits, generations and messages.</p></div>
+          <a href="admin.html" class="btn btn-primary btn-sm">Open admin dashboard</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="acct-row">
+          <div><h2 style="margin-bottom:4px">Plan &amp; billing</h2><p>Upgrade, change card, download invoices or cancel anytime.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a href="index.html#pricing" class="btn-sm-pill">See plans</a>
+            <a href="#" id="portal" class="btn btn-primary btn-sm">Manage billing</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="acct-row">
+          <div><h2 style="margin-bottom:4px">Session</h2><p>Log out of VEYRA AI on this device.</p></div>
+          <a href="#" class="btn-sm-pill" data-signout>Log out</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="acct-row">
+          <div><h2 style="margin-bottom:4px" class="danger">Delete account</h2><p>Email us from your account address and we will delete your account and data within 30 days. Cancel any active subscription first.</p></div>
+          <a href="mailto:contact@veyraai.cc?subject=Delete%20my%20account" class="btn-sm-pill">Request deletion</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/main.js"></script>
+  <script>
+  {
+    const V = window.Veyra;
+    const $ = (id) => document.getElementById(id);
+    function note(text, ok) {
+      $("m").innerHTML = '<div class="msg ' + (ok ? "ok" : "err") + '"></div>';
+      $("m").firstChild.textContent = text;
+      $("m").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    async function guard(form, fn) {
+      form.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      try { await fn(); } catch (err) { note(err.message || "Something went wrong."); }
+      finally { form.querySelectorAll("button").forEach((b) => (b.disabled = false)); }
+    }
+    $("f-name").addEventListener("submit", (e) => { e.preventDefault(); guard(e.target, async () => {
+      const name = $("s-name").value.trim();
+      const s = await V.session();
+      const { error } = await V.sb.from("profiles").update({ full_name: name }).eq("id", s.user.id);
+      if (error) throw error;
+      await V.sb.auth.updateUser({ data: { full_name: name } });
+      note("Name saved.", true);
+    }); });
+    $("f-email").addEventListener("submit", (e) => { e.preventDefault(); guard(e.target, async () => {
+      const email = $("s-email").value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("Enter a valid email address.");
+      const { error } = await V.sb.auth.updateUser({ email }, { emailRedirectTo: new URL("account.html", location.href).href });
+      if (error) throw error;
+      note("Check both your old and new inbox to confirm the change.", true);
+    }); });
+    $("f-pass").addEventListener("submit", (e) => { e.preventDefault(); guard(e.target, async () => {
+      const pass = $("s-pass").value;
+      if (pass.length < 8) throw new Error("Password must be at least 8 characters.");
+      const { error } = await V.sb.auth.updateUser({ password: pass });
+      if (error) throw error;
+      $("s-pass").value = "";
+      note("Password changed.", true);
+    }); });
+
+    $("portal").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const url = V.cfg.BILLING_PORTAL_URL;
+      if (!url) { $("m").innerHTML = '<div class="msg err">Billing portal is not set up yet. Email contact@veyraai.cc to change or cancel your plan.</div>'; return; }
+      const s = await V.session();
+      const u = new URL(url);
+      if (s && s.user.email) u.searchParams.set("prefilled_email", s.user.email);
+      location.href = u.href;
+    });
+    (async () => {
+      if (!V.ready) { V.setupNotice($("setup")); return; }
+      const s = await V.requireAuth();
+      $("s-email").value = s.user.email;
+      const p = await V.profile();
+      if (p) {
+        $("s-name").value = p.full_name || "";
+        $("admin-link").hidden = !p.is_admin;
+        $("credits").textContent = p.credits.toLocaleString();
+        $("plan").textContent = p.plan;
+        $("since").textContent = new Date(p.created_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+    })();
+  }
+  </script>
+</body>
+</html>

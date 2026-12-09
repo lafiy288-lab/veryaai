@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio — VEYRA AI</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>:root { --font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; }</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 2h10l10 18L30 2h10L22 31h-4z' fill='url(%23g)'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="VEYRA AI home">
+        <span class="logo-mark">V</span>VEYRA <span class="ai">AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="app.html" class="active">Studio</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="account.html">Account</a>
+      </nav>
+      <div class="nav-cta">
+        <span class="credit-chip" id="chip">— credits</span>
+        <a href="#" class="login btn-outline-pill" data-signout>Log out</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu container"><a href="app.html">Studio</a><a href="index.html#pricing">Pricing</a><a href="account.html">My Account</a><a href="contact.html">Contact</a><a href="#" data-signout>Log out</a></div>
+  </header>
+
+  <main class="container studio-page">
+    <div id="setup"></div>
+    <div class="studio-top">
+      <h1>Create</h1>
+      <a href="index.html#pricing" class="btn-sm-pill">Get more credits →</a>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Controls -->
+      <form class="panel sticky" id="form" novalidate>
+        <div class="kind" role="tablist" aria-label="Type">
+          <button type="button" data-kind="image" class="on" role="tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m4 18 5.5-5.5 4 4L16 14l4 4"/></svg>Image
+          </button>
+          <button type="button" data-kind="video" role="tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m17 10.5 5-3v9l-5-3z"/></svg>Video
+          </button>
+        </div>
+
+        <div id="m"></div>
+        <div class="field">
+          <label for="prompt">Describe what you want to create</label>
+          <textarea class="textarea" id="prompt" maxlength="1500" placeholder="A cinematic portrait of a woman with curly hair, electric blue neon light, ultra detailed"></textarea>
+        </div>
+        <div class="ideas" id="ideas"></div>
+
+        <div class="field">
+          <label for="model">Model</label>
+          <select class="select" id="model"></select>
+        </div>
+
+        <div class="field">
+          <label>Format</label>
+          <div class="aspects" id="aspects">
+            <button type="button" data-a="1:1" class="on">Square 1:1</button>
+            <button type="button" data-a="16:9">Wide 16:9</button>
+            <button type="button" data-a="9:16">Tall 9:16</button>
+          </div>
+        </div>
+
+        <div class="cost-line"><span>Cost</span><span><b id="cost">6</b> credits</span></div>
+        <button class="btn btn-primary btn-block" id="go" type="submit">Generate image</button>
+        <p class="price-legal" style="text-align:left;margin-top:12px">Videos take 1–3 minutes. If a generation fails, your credits are refunded automatically. Do not create content that breaks our <a href="terms.html#aup">acceptable-use rules</a>.</p>
+      </form>
+
+      <!-- Results -->
+      <section>
+        <div class="feed" id="feed"></div>
+        <div class="empty" id="empty" hidden><b>No creations yet</b>Write a prompt on the left and press Generate.</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/main.js"></script>
+  <script>
+  {
+    const V = window.Veyra;
+    const $ = (id) => document.getElementById(id);
+    const MODELS = V.cfg.MODELS || [];
+    const modelsOf = (k) => MODELS.filter((m) => m.kind === k);
+    const LABEL = Object.fromEntries(MODELS.map((m) => [m.key, m.label]));
+    const IDEAS = {
+      image: ["Astronaut floating above Earth", "Neon city at night, rainy street", "Castle on a floating island at sunset", "Glowing jellyfish in deep ocean"],
+      video: ["Ocean wave crashing in slow motion", "Drone shot over snowy mountains at sunrise", "Car driving through a neon city at night", "Woman turning to camera, hair in the wind"],
+    };
+    let kind = "image", aspect = "1:1", credits = null, items = [];
+    const pick = { image: (modelsOf("image").find((m) => m.default) || modelsOf("image")[0] || {}).key,
+                   video: (modelsOf("video").find((m) => m.default) || modelsOf("video")[0] || {}).key };
+    const current = () => MODELS.find((m) => m.key === pick[kind]) || { cost: 0, label: "" };
+    const urlCache = {};
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function msg(text, ok) { $("m").innerHTML = text ? '<div class="msg ' + (ok ? "ok" : "err") + '">' + esc(text) + "</div>" : ""; }
+    function setCredits(n) { credits = n; $("chip").textContent = (n ?? "—").toLocaleString() + " credits"; }
+
+    function paintForm() {
+      document.querySelectorAll("[data-kind]").forEach((b) => b.classList.toggle("on", b.dataset.kind === kind));
+      $("model").addEventListener("change", (e) => { pick[kind] = e.target.value; paintForm(); });
+    document.querySelectorAll("[data-a]").forEach((b) => b.classList.toggle("on", b.dataset.a === aspect));
+      $("model").innerHTML = modelsOf(kind).map((m) =>
+        '<option value="' + esc(m.key) + '"' + (m.key === pick[kind] ? " selected" : "") + ">" + esc(m.label) + " — " + esc(m.note) + " · " + m.cost + " credits</option>").join("");
+      $("cost").textContent = current().cost;
+      $("go").textContent = "Generate " + kind;
+      $("ideas").innerHTML = IDEAS[kind].map((t) => '<button type="button">' + esc(t) + "</button>").join("");
+    }
+    document.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.kind; paintForm(); }));
+    $("model").addEventListener("change", (e) => { pick[kind] = e.target.value; paintForm(); });
+    document.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => { aspect = b.dataset.a; paintForm(); }));
+    $("ideas").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") { $("prompt").value = e.target.textContent; $("prompt").focus(); } });
+
+    async function signedUrl(path, download) {
+      const k = (download ? "dl:" : "") + path;
+      if (urlCache[k]) return urlCache[k];
+      const opts = download ? { download: "veyra-ai-" + path.split("/").pop() } : undefined;
+      const { data } = await V.sb.storage.from("creations").createSignedUrl(path, 3600, opts);
+      return (urlCache[k] = data && data.signedUrl);
+    }
+    function elapsed(t) { const s = Math.max(0, Math.floor((Date.now() - new Date(t)) / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+    setInterval(() => document.querySelectorAll("[data-since]").forEach((el) => { el.textContent = elapsed(el.dataset.since); }), 1000);
+
+    async function render() {
+      $("empty").hidden = items.length > 0;
+      const html = await Promise.all(items.map(async (g) => {
+        let media;
+        if (g.status === "done" && g.storage_path) {
+          const u = await signedUrl(g.storage_path), dl = await signedUrl(g.storage_path, true);
+          media = g.kind === "video"
+            ? '<div class="media"><video src="' + esc(u) + '" controls playsinline loop muted></video></div>'
+            : '<div class="media"><img src="' + esc(u) + '" alt="' + esc(g.prompt) + '" loading="lazy" /></div>';
+          media += '<div class="meta"><p>' + esc(g.prompt) + '</p><div class="actions"><span class="badge ' + g.kind + '">' + g.kind + '</span><a href="' + esc(dl) + '">Download</a></div></div>';
+        } else if (g.status === "failed") {
+          media = '<div class="media failed">' + esc(g.error || "Failed. Credits refunded.") + '</div><div class="meta"><p>' + esc(g.prompt) + "</p></div>";
+        } else {
+          media = '<div class="media"><div class="spinner"></div><span class="state">' + (g.kind === "video" ? "Creating video (1–3 min) · " : "Creating image · ") + '<span data-since="' + esc(g.created_at) + '">' + elapsed(g.created_at) + '</span></span></div><div class="meta"><p>' + esc(g.prompt) + "</p></div>";
+        }
+        return '<article class="item">' + media + "</article>";
+      }));
+      $("feed").innerHTML = html.join("");
+    }
+
+    async function load() {
+      const { data } = await V.sb.from("generations").select("*").order("created_at", { ascending: false }).limit(60);
+      items = data || [];
+      render();
+    }
+
+    // Ask the server about unfinished jobs every 4 seconds.
+    let polling = false;
+    setInterval(async () => {
+      if (polling) return;
+      const pending = items.filter((g) => g.status === "queued" || g.status === "running");
+      if (!pending.length) return;
+      polling = true;
+      try {
+        let changed = false;
+        for (const g of pending) {
+          const r = await V.call("generation-status", { id: g.id }).catch(() => null);
+          if (r && r.generation && r.generation.status !== g.status) {
+            Object.assign(g, r.generation); changed = true;
+          }
+        }
+        if (changed) { render(); const p = await V.profile(); if (p) setCredits(p.credits); }
+      } finally { polling = false; }
+    }, 4000);
+
+    $("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = $("prompt").value.trim();
+      if (prompt.length < 3) return msg("Write a prompt first.");
+      if (credits !== null && credits < current().cost) return msg("Not enough credits. Choose a plan to get more.");
+      msg(""); $("go").disabled = true;
+      try {
+        const r = await V.call("generate", { model: pick[kind], prompt, aspect });
+        items.unshift(r.generation); setCredits(r.credits); render();
+      } catch (err) {
+        if (err.code === "NO_CREDITS") msg("Not enough credits. Choose a plan on the pricing page to continue.");
+        else if (err.status === 401) location.replace("auth.html?next=app.html#login");
+        else msg(err.message);
+      } finally { $("go").disabled = false; }
+    });
+
+    (async () => {
+      paintForm();
+      if (!V.ready) { V.setupNotice($("setup")); $("go").disabled = true; render(); return; }
+      await V.requireAuth();          // <-- no account, no access
+      const p = await V.profile();
+      if (p) setCredits(p.credits);
+      if (new URLSearchParams(location.search).get("paid")) msg("Payment received. Your credits will appear in a few seconds.", true);
+      load();
+    })();
+  }
+  </script>
+</body>
+</html>
