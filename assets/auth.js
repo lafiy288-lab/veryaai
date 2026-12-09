@@ -62,7 +62,10 @@
     /** Small notice shown when config.js is not filled in yet. */
     setupNotice: function (el) {
       if (ready || !el) return;
-      el.innerHTML = '<div class="setup-note"><b>Setup needed:</b> add your Supabase URL and anon key in <code>assets/config.js</code> (see SETUP.md). Accounts and generation will work after that.</div>';
+      var configured = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
+      el.innerHTML = configured
+        ? '<div class="setup-note"><b>Could not load the login service.</b> Please refresh the page. If it keeps happening, disable ad blockers for this site or contact <a href="contact.html">support</a>.</div>'
+        : '<div class="setup-note"><b>Setup needed:</b> add your Supabase URL and publishable key in <code>assets/config.js</code>.</div>';
     },
   };
   window.Veyra = Veyra;
