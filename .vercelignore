@@ -3,3 +3,4 @@ supabase
 SETUP.md
 .claude
 backups
+.gitignore
