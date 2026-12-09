@@ -195,6 +195,8 @@
         if (err.code === "NO_CREDITS") msg("Not enough credits. Choose a plan on the pricing page to continue.");
         else if (err.status === 401) location.replace("auth.html?next=app.html#login");
         else msg(err.message);
+        // Show the failed (refunded) job in history and the refreshed balance.
+        if (err.status !== 401) { load(); V.profile().then((p) => p && setCredits(p.credits)); }
       } finally { $("go").disabled = false; }
     });
 
