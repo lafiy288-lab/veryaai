@@ -136,7 +136,11 @@
     show();
 
     // Already logged in? Go straight on.
-    V.session().then((s) => { if (s && /^#?(login|signup)?$/.test(location.hash)) location.replace(next); });
+    const fromReset = new URLSearchParams(location.search).has("reset");
+    V.session().then((s) => {
+      if (fromReset) { location.hash = s ? "update" : "reset"; if (!s) msg("m-reset", "This reset link has expired. Request a new one."); return; }
+      if (s && /^#?(login|signup)?$/.test(location.hash)) location.replace(next);
+    });
 
     // Back from the password-reset email.
     if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") location.hash = "update"; });
@@ -178,7 +182,7 @@
       const email = $("r-email").value.trim();
       if (!/^\S+@\S+\.\S+$/.test(email)) return msg("m-reset", "Enter a valid email address.");
       busy(e.target, true);
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL("auth.html#update", location.href).href });
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL("auth.html?reset=1", location.href).href });
       busy(e.target, false);
       msg("m-reset", error ? error.message : "If an account exists for " + email + ", a reset link is on its way.", !error);
     });

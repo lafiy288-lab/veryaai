@@ -81,7 +81,11 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paintHeader);
   else paintHeader();
-  if (sb) sb.auth.onAuthStateChange(function () { paintHeader(); });
+  if (sb) sb.auth.onAuthStateChange(function (ev) {
+    paintHeader();
+    // A password-reset link can land on any page (e.g. the Site URL): send it to the form.
+    if (ev === "PASSWORD_RECOVERY" && !/\/auth(\.html)?$/.test(location.pathname)) location.replace("auth.html#update");
+  });
 
   // ---- "Start creating" links: go to studio, or login first ----
   document.addEventListener("click", async function (e) {
