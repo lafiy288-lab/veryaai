@@ -1,0 +1,5 @@
+supabase/.temp/
+backups/
+.claude/
+.DS_Store
+_t_*
