@@ -12,13 +12,13 @@ window.VEYRA_CONFIG = {
   // Show "Continue with Google" on the login page (enable Google in Supabase → Auth → Providers first)
   GOOGLE_LOGIN: false,
 
-  // Stripe → Payment Links. One link per button.
+  // Payment links (Stripe or HitPay). One link per button.
   PAYMENT_LINKS: {
-    monthly:    "",   // $15 / month
-    quarterly:  "",   // $30 / 3 months
-    semiannual: "",   // $40 / 6 months
-    yearly:     "",   // $50 / year
-    biennial:   "",   // $100 / 2 years
+    monthly:    "https://checkout.hit-pay.com/payment-request/@veyraai/a391caf7-9a1f-49e1-a21b-809be01217e0/checkout",   // $15 / month
+    quarterly:  "https://checkout.hit-pay.com/payment-request/@veyraai/a391cb34-c1ba-4814-81f7-b3dfe74c76af/checkout",   // $30 / 3 months
+    semiannual: "https://checkout.hit-pay.com/payment-request/@veyraai/a391cadc-1cf3-4edb-9c91-3df0e76ad8fc/checkout",   // $40 / 6 months
+    yearly:     "https://checkout.hit-pay.com/payment-request/@veyraai/a391caab-8165-4cb8-a7a7-6cdbe604f7eb/checkout",   // $50 / year
+    biennial:   "https://checkout.hit-pay.com/payment-request/@veyraai/a391ca2f-7057-4fda-82be-468c592925d0/checkout",   // $100 / 2 years
   },
 
   // Stripe → Settings → Billing → Customer portal → "Login link"

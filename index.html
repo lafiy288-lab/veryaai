@@ -266,8 +266,11 @@
       var link = (V.cfg.PAYMENT_LINKS || {})[btn.dataset.plan];
       if (!link) { alert("Checkout for this plan is not available yet. Please contact contact@veyraai.cc."); return; }
       var u = new URL(link);
-      u.searchParams.set("client_reference_id", s.user.id);
-      u.searchParams.set("prefilled_email", s.user.email);
+      // Only Stripe reads these; other checkouts (HitPay) get the plain link.
+      if (/(^|\.)stripe\.com$/.test(u.hostname)) {
+        u.searchParams.set("client_reference_id", s.user.id);
+        u.searchParams.set("prefilled_email", s.user.email);
+      }
       location.href = u.href;
     });
   </script>
