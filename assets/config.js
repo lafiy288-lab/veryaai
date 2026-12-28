@@ -5,9 +5,9 @@
 // =============================================================
 window.VEYRA_CONFIG = {
   // Supabase → Project Settings → API
-  SUPABASE_URL: "https://ilrpcfykotwnznlzhkjr.supabase.co",
+  SUPABASE_URL: "https://fhyualwunidpmiqcsxmw.supabase.co",
   // Publishable key (public, safe in the browser). Never put the Secret / service_role key here.
-  SUPABASE_ANON_KEY: "sb_publishable_DqZX1yyfwm7p3R8_l3GrOg_j7Tco22b",
+  SUPABASE_ANON_KEY: "sb_publishable_XTfKJ4Zp9aFm_H4tUUYk4w_2NCR1U8N",
 
   // Show "Continue with Google" on the login page (enable Google in Supabase → Auth → Providers first)
   GOOGLE_LOGIN: false,
