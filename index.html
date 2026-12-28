@@ -261,13 +261,16 @@
       if (!btn) return;
       e.preventDefault();
       var V = window.Veyra;
-      var s = V && (await V.session());
-      if (!s) { location.href = "auth.html?next=" + encodeURIComponent("index.html#pricing") + "#signup"; return; }
-      var link = (V.cfg.PAYMENT_LINKS || {})[btn.dataset.plan];
+      var link = ((V && V.cfg && V.cfg.PAYMENT_LINKS) || {})[btn.dataset.plan];
       if (!link) { alert("Checkout for this plan is not available yet. Please contact contact@veyraai.cc."); return; }
       var u = new URL(link);
-      // Only Stripe reads these; other checkouts (HitPay) get the plain link.
-      if (/(^|\.)stripe\.com$/.test(u.hostname)) {
+      // HitPay links open straight away, signed in or not.
+      // Stripe links still need the user so the webhook can add credits.
+      var isStripe = /(^|\.)stripe\.com$/.test(u.hostname);
+      var s = null;
+      if (isStripe) { try { s = V && (await V.session()); } catch (err) { s = null; } }
+      if (isStripe && !s) { location.href = "auth.html?next=" + encodeURIComponent("index.html#pricing") + "#signup"; return; }
+      if (isStripe) {
         u.searchParams.set("client_reference_id", s.user.id);
         u.searchParams.set("prefilled_email", s.user.email);
       }
